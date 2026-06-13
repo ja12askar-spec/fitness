@@ -1000,6 +1000,324 @@ canvas.health-chart { width: 100% !important; }
   body { background: #060e1a; }
   #app { box-shadow: 0 0 80px rgba(0,0,0,0.8); }
 }
+
+/* ===== PET SYSTEM ===== */
+
+/* Pet mini widget on dashboard */
+.pet-mini-widget {
+  margin: 0 20px 16px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(79,70,229,0.10));
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative; overflow: hidden;
+}
+.pet-mini-widget::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.pet-mini-widget:active { transform: scale(0.98); }
+
+.pet-mini-sprite {
+  font-size: 44px;
+  width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.pet-mini-sprite.bounce {
+  animation: petBounce 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes petBounce {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-14px) scale(1.1); }
+  70%  { transform: translateY(-6px) scale(0.95); }
+  100% { transform: translateY(0) scale(1); }
+}
+.pet-mini-sprite.wiggle {
+  animation: petWiggle 0.5s ease;
+}
+@keyframes petWiggle {
+  0%,100% { transform: rotate(0); }
+  25%     { transform: rotate(-10deg); }
+  75%     { transform: rotate(10deg); }
+}
+.pet-mini-sprite.dance {
+  animation: petDance 0.8s ease infinite;
+}
+@keyframes petDance {
+  0%,100% { transform: translateY(0) rotate(0); }
+  25%     { transform: translateY(-8px) rotate(-8deg); }
+  75%     { transform: translateY(-4px) rotate(8deg); }
+}
+
+.pet-mini-info { flex: 1; min-width: 0; }
+.pet-mini-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.pet-mini-level { font-size: 11px; color: var(--primary-light); font-weight: 600; }
+.pet-mini-mood { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.pet-mini-xp-bar-wrap { margin-top: 6px; }
+.pet-mini-xp-bar {
+  height: 5px; background: var(--card2);
+  border-radius: 99px; overflow: hidden;
+}
+.pet-mini-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #7C3AED);
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.pet-mini-xp-label { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.pet-mini-arrow { color: var(--text3); font-size: 16px; flex-shrink: 0; }
+
+/* Confetti burst */
+.confetti-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 1.2s ease-in forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== PET SCREEN ===== */
+.pet-screen-hero {
+  margin: 0 20px 16px;
+  background: linear-gradient(135deg, #1a1040 0%, #1E293B 60%, #1a1535 100%);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0;
+  position: relative; overflow: hidden;
+  min-height: 240px;
+}
+.pet-room-bg {
+  position: absolute; inset: 0;
+  font-size: 60px; display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0.12; padding-bottom: 16px;
+  pointer-events: none;
+}
+.pet-stage-sprite {
+  font-size: 90px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  position: relative; z-index: 2;
+  user-select: none;
+  margin-top: 10px;
+}
+.pet-stage-sprite:active { transform: scale(0.9); }
+.pet-stage-sprite.big-bounce {
+  animation: bigBounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes bigBounce {
+  0%   { transform: translateY(0) scale(1); }
+  35%  { transform: translateY(-24px) scale(1.15); }
+  65%  { transform: translateY(-10px) scale(0.9); }
+  100% { transform: translateY(0) scale(1); }
+}
+.pet-stage-sprite.celebrate {
+  animation: celebrate 1s ease infinite;
+}
+@keyframes celebrate {
+  0%,100% { transform: translateY(0) rotate(0) scale(1); }
+  25%     { transform: translateY(-16px) rotate(-10deg) scale(1.1); }
+  75%     { transform: translateY(-8px) rotate(10deg) scale(1.05); }
+}
+.pet-stage-sprite.sleep {
+  animation: sleepBob 3s ease-in-out infinite;
+}
+@keyframes sleepBob {
+  0%,100% { transform: translateY(0) rotate(0); opacity: 1; }
+  50%     { transform: translateY(3px) rotate(-2deg); opacity: 0.85; }
+}
+.pet-speech-bubble {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 10px 16px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  margin-top: 12px;
+  position: relative; z-index: 2;
+  max-width: 260px;
+}
+.pet-stage-name {
+  font-size: 18px; font-weight: 800;
+  margin-top: 10px; position: relative; z-index: 2;
+}
+.pet-stage-tag {
+  font-size: 11px; color: var(--text2); margin-top: 2px;
+  position: relative; z-index: 2;
+}
+
+/* Pet XP card */
+.pet-xp-card {
+  margin: 0 20px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.pet-xp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.pet-xp-level { font-size: 22px; font-weight: 800; }
+.pet-xp-level span { font-size: 13px; color: var(--text2); font-weight: 500; margin-left: 4px; }
+.pet-xp-stage-badge {
+  padding: 4px 12px; border-radius: 99px;
+  font-size: 11px; font-weight: 700;
+  background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(79,70,229,0.15));
+  color: var(--primary-light);
+  border: 1px solid rgba(124,58,237,0.3);
+}
+.pet-xp-bar-wrap { height: 10px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+.pet-xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #7C3AED, var(--accent));
+  border-radius: 99px;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+.pet-xp-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); }
+
+/* Mood row */
+.pet-mood-row {
+  margin: 0 20px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.pet-mood-emoji { font-size: 28px; }
+.pet-mood-info { flex: 1; }
+.pet-mood-label { font-size: 14px; font-weight: 700; }
+.pet-mood-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* XP sources grid */
+.pet-xp-sources {
+  margin: 0 20px 14px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pet-xp-source-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 14px;
+}
+.pet-xp-source-icon { font-size: 22px; margin-bottom: 6px; }
+.pet-xp-source-name { font-size: 12px; font-weight: 600; color: var(--text2); }
+.pet-xp-source-xp { font-size: 16px; font-weight: 800; color: var(--primary-light); margin-top: 2px; }
+
+/* Pet selection modal */
+.pet-choose-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 16px;
+}
+.pet-choose-card {
+  background: var(--card2);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.pet-choose-card:active { transform: scale(0.95); }
+.pet-choose-card.selected { border-color: var(--primary); background: rgba(79,70,229,0.1); }
+.pet-choose-card.rare { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.06); }
+.pet-choose-card.rare.selected { border-color: var(--warn); background: rgba(245,158,11,0.15); }
+.pet-choose-emoji { font-size: 40px; margin-bottom: 6px; }
+.pet-choose-name { font-size: 13px; font-weight: 700; }
+.pet-choose-rare-tag { font-size: 10px; color: var(--warn); font-weight: 600; margin-top: 2px; }
+
+/* Coins widget */
+.pet-coins-row {
+  margin: 0 20px 14px;
+  display: flex; gap: 10px;
+}
+.pet-coins-card {
+  flex: 1; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.pet-coins-icon { font-size: 28px; }
+.pet-coins-val { font-size: 22px; font-weight: 800; color: var(--warn); }
+.pet-coins-label { font-size: 11px; color: var(--text2); }
+
+/* Shop items */
+.pet-shop-grid {
+  margin: 0 20px 14px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pet-shop-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 14px 8px;
+  text-align: center; cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.pet-shop-item:active { transform: scale(0.95); }
+.pet-shop-item.owned { border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.06); }
+.pet-shop-item.equipped { border-color: var(--primary); background: rgba(79,70,229,0.1); }
+.pet-shop-emoji { font-size: 32px; margin-bottom: 6px; }
+.pet-shop-name { font-size: 11px; font-weight: 600; color: var(--text2); }
+.pet-shop-price { font-size: 13px; font-weight: 700; color: var(--warn); margin-top: 3px; }
+.pet-shop-price.owned { color: var(--accent); }
+.pet-shop-check {
+  position: absolute; top: 6px; right: 6px;
+  width: 16px; height: 16px; background: var(--accent);
+  border-radius: 50%; font-size: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: #000; font-weight: 900;
+}
+
+/* Rare pets unlock section */
+.pet-rare-card {
+  margin: 0 20px 10px;
+  background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(239,68,68,0.08));
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.pet-rare-emoji { font-size: 36px; }
+.pet-rare-info { flex: 1; }
+.pet-rare-name { font-size: 14px; font-weight: 700; }
+.pet-rare-req { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.pet-rare-locked { font-size: 18px; opacity: 0.5; }
+
+/* Sleep ZZZ animation */
+.pet-zzz {
+  position: absolute; top: -8px; right: -8px;
+  font-size: 16px;
+  animation: zzzFloat 2s ease-in-out infinite;
+}
+@keyframes zzzFloat {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50%     { transform: translateY(-8px) scale(1.2); opacity: 1; }
+}
+
+/* XP gain popup */
+.xp-popup {
+  position: fixed;
+  font-size: 14px; font-weight: 800;
+  color: #7C3AED;
+  pointer-events: none; z-index: 998;
+  animation: xpFloat 1.2s ease-out forwards;
+  text-shadow: 0 0 12px rgba(124,58,237,0.6);
+}
+@keyframes xpFloat {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  50%  { opacity: 1; transform: translateY(-28px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+}
 </style>
 </head>
 <body>
@@ -1537,6 +1855,105 @@ canvas.health-chart { width: 100% !important; }
       <div style="padding:0 20px;text-align:center;color:var(--text3);font-size:11px;margin-bottom:8px">
         FitTrack Pro v2.6.0 · Made with ❤️
       </div>
+      <div class="spacer-20"></div>
+    </div>
+
+    <!-- ======= PET ======= -->
+    <div id="screen-pet" class="screen">
+      <div class="screen-header">
+        <div>
+          <div class="screen-title">Питомец</div>
+          <div class="screen-sub" id="pet-screen-sub">Твой верный компаньон</div>
+        </div>
+        <div class="icon-btn" onclick="openPetChooseModal()" title="Сменить питомца">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+      </div>
+
+      <!-- Hero room -->
+      <div class="pet-screen-hero" id="pet-hero" onclick="tapPet()">
+        <div class="pet-room-bg" id="pet-room-bg">🏠</div>
+        <div class="pet-stage-sprite" id="pet-stage-sprite">🥚</div>
+        <div class="pet-stage-name" id="pet-stage-name">Питомец</div>
+        <div class="pet-stage-tag" id="pet-stage-tag">Нажми, чтобы погладить!</div>
+        <div class="pet-speech-bubble" id="pet-speech">Привет! Тренируйся — и я буду расти! 🌱</div>
+      </div>
+
+      <!-- XP / Level -->
+      <div class="pet-xp-card">
+        <div class="pet-xp-header">
+          <div class="pet-xp-level">Уровень <span id="pet-level-num">1</span></div>
+          <div class="pet-xp-stage-badge" id="pet-stage-badge">🥚 Яйцо</div>
+        </div>
+        <div class="pet-xp-bar-wrap">
+          <div class="pet-xp-bar-fill" id="pet-xp-bar" style="width:0%"></div>
+        </div>
+        <div class="pet-xp-info">
+          <span id="pet-xp-current">0 XP</span>
+          <span id="pet-xp-next">До уровня 2: 100 XP</span>
+        </div>
+      </div>
+
+      <!-- Mood -->
+      <div class="pet-mood-row">
+        <div class="pet-mood-emoji" id="pet-mood-emoji">😴</div>
+        <div class="pet-mood-info">
+          <div class="pet-mood-label" id="pet-mood-label">Настроение</div>
+          <div class="pet-mood-desc" id="pet-mood-desc">Тренируйся чтобы поднять настроение!</div>
+        </div>
+      </div>
+
+      <!-- Coins -->
+      <div class="pet-coins-row">
+        <div class="pet-coins-card">
+          <div class="pet-coins-icon">🪙</div>
+          <div>
+            <div class="pet-coins-val" id="pet-coins-display">0</div>
+            <div class="pet-coins-label">Монет</div>
+          </div>
+        </div>
+        <div class="pet-coins-card" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(79,70,229,0.05));border-color:rgba(245,158,11,0.2)">
+          <div class="pet-coins-icon">🏆</div>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:var(--accent)" id="pet-total-xp-display">0</div>
+            <div class="pet-coins-label">Всего XP заработано</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- XP sources -->
+      <div class="section-label">Как заработать XP</div>
+      <div class="pet-xp-sources" style="margin-bottom:16px">
+        <div class="pet-xp-source-card">
+          <div class="pet-xp-source-icon">👟</div>
+          <div class="pet-xp-source-name">1000 шагов</div>
+          <div class="pet-xp-source-xp">+10 XP</div>
+        </div>
+        <div class="pet-xp-source-card">
+          <div class="pet-xp-source-icon">💪</div>
+          <div class="pet-xp-source-name">Тренировка</div>
+          <div class="pet-xp-source-xp">+50 XP</div>
+        </div>
+        <div class="pet-xp-source-card">
+          <div class="pet-xp-source-icon">💧</div>
+          <div class="pet-xp-source-name">250 мл воды</div>
+          <div class="pet-xp-source-xp">+5 XP</div>
+        </div>
+        <div class="pet-xp-source-card">
+          <div class="pet-xp-source-icon">🎯</div>
+          <div class="pet-xp-source-name">Цель дня</div>
+          <div class="pet-xp-source-xp">+100 XP</div>
+        </div>
+      </div>
+
+      <!-- Shop -->
+      <div class="section-label">Магазин питомца 🛍️</div>
+      <div class="pet-shop-grid" id="pet-shop-grid" style="margin-bottom:16px"></div>
+
+      <!-- Rare pets -->
+      <div class="section-label">Редкие питомцы 🔥</div>
+      <div id="pet-rare-list" style="margin-bottom:16px"></div>
+
       <div class="spacer-20"></div>
     </div>
 
@@ -2838,20 +3255,36 @@ window.addEventListener('load', () => {
 });
 
 // =============================================
-//  PEDOMETER — DeviceMotion API
+//  PEDOMETER — DeviceMotion API (алгоритм как в реальных шагомерах)
 // =============================================
 const Pedometer = (() => {
-  // --- настройки детектора шагов ---
-  const THRESHOLD   = 1.2;   // минимальный пик ускорения (м/с²) для засчёта шага
-  const MIN_STEP_MS = 250;   // минимальный интервал между шагами (мс) — защита от дребезга
-  const SMOOTH_K    = 0.85;  // коэффициент low-pass фильтра (0..1), чем выше — тем медленнее реакция
+  // ── Константы алгоритма ──────────────────────────────────────────────────
+  // Шаг человека: 1.5–3.5 Гц, то есть 280–700 мс между шагами
+  const STEP_MIN_MS   = 280;    // быстрый бег — 4 шага/сек
+  const STEP_MAX_MS   = 2000;   // медленная ходьба
+  const CADENCE_WIN   = 4;      // окно для проверки ритма (последние N интервалов)
+  const CADENCE_MAX_VAR = 0.45; // максимальный коэффициент вариации ритма (CV)
+  //   CV = std/mean. Ходьба: CV < 0.25. Тряска: CV > 0.5
+  const LP_K          = 0.80;  // low-pass (убирает ВЧ-дрожание)
+  const HP_K          = 0.95;  // high-pass (убирает гравитацию/DC)
+  const ADAPT_SPEED   = 0.005; // скорость адаптации порога
+  const THRESHOLD_MIN = 0.4;   // минимальный порог (м/с²)
+  const THRESHOLD_MAX = 4.0;   // максимальный порог
+  // ─────────────────────────────────────────────────────────────────────────
 
-  let active       = false;
-  let smoothAcc    = 0;       // сглаженное ускорение
-  let lastPeak     = false;   // были ли мы «на пике»
-  let lastStepTime = 0;
-  let sessionSteps = 0;       // шаги именно этой сессии (с момента запуска)
-  let baseSteps    = 0;       // state.today.steps на момент запуска
+  let active        = false;
+  let lpAcc         = 0;        // low-pass (сглаженный)
+  let hpAcc         = 0;        // high-pass (= сигнал − тренд, без гравитации)
+  let prevHp        = 0;        // предыдущее HP значение
+  let adaptThresh   = 1.2;      // адаптивный порог
+  let peakVal       = 0;        // значение текущего пика
+  let inPeak        = false;
+  let lastStepTime  = 0;
+  let stepIntervals = [];       // последние N интервалов между шагами
+  let sessionSteps  = 0;
+  let baseSteps     = 0;
+  // Кандидат на шаг — фиксируем пик, но засчитываем только после подтверждения ритма
+  let pendingStep   = null;     // { time, peak }
 
   // --- обновление UI ---
   function updateUI() {
@@ -2874,62 +3307,104 @@ const Pedometer = (() => {
 
     const pct = Math.min(1, total / state.goals.steps);
     if (els.bar) els.bar.style.width = (pct * 100) + '%';
-    if (els.rRing) {
-      els.rRing.style.strokeDashoffset = 175.9 * (1 - pct);
-    }
+    if (els.rRing) els.rRing.style.strokeDashoffset = 175.9 * (1 - pct);
     if (els.rPct) els.rPct.textContent = Math.round(pct * 100) + '%';
 
-    // мигание точки при каждом шаге
     if (els.dot) {
       els.dot.style.background = '#22C55E';
       els.dot.style.boxShadow  = '0 0 6px #22C55E';
-      setTimeout(() => {
-        if (els.dot) {
-          els.dot.style.background  = '#22C55E';
-          els.dot.style.boxShadow   = 'none';
-        }
-      }, 120);
+      setTimeout(() => { if (els.dot) els.dot.style.boxShadow = 'none'; }, 150);
     }
     if (els.lbl) els.lbl.textContent = sessionSteps + ' сейчас';
 
-    // вибрация каждые 100 шагов
     if (sessionSteps > 0 && sessionSteps % 100 === 0 && navigator.vibrate) {
       navigator.vibrate([30, 20, 30]);
       showToast(sessionSteps + ' шагов за сессию! 👟', 'success');
     }
   }
 
+  // --- проверка ритмичности: CV последних интервалов ---
+  function isRhythmic() {
+    if (stepIntervals.length < 2) return true; // не хватает данных — пропускаем
+    const n    = stepIntervals.length;
+    const mean = stepIntervals.reduce((a, b) => a + b, 0) / n;
+    const std  = Math.sqrt(stepIntervals.reduce((s, v) => s + (v - mean) ** 2, 0) / n);
+    return (std / mean) < CADENCE_MAX_VAR;
+  }
+
+  // --- зафиксировать шаг ---
+  function commitStep(now) {
+    const interval = now - lastStepTime;
+    // Обновляем историю интервалов
+    stepIntervals.push(interval);
+    if (stepIntervals.length > CADENCE_WIN) stepIntervals.shift();
+
+    // Засчитываем шаг только если ритм похож на ходьбу
+    if (isRhythmic()) {
+      sessionSteps++;
+      updateUI();
+    }
+    lastStepTime = now;
+  }
+
   // --- обработчик акселерометра ---
   function onMotion(e) {
     if (!active) return;
 
-    // берём вектор acceleration (без учёта гравитации) или с гравитацией
-    const acc = e.acceleration || e.accelerationIncludingGravity;
-    if (!acc) return;
+    const raw = e.acceleration || e.accelerationIncludingGravity;
+    if (!raw) return;
 
-    const x = acc.x || 0;
-    const y = acc.y || 0;
-    const z = acc.z || 0;
+    const x = raw.x || 0, y = raw.y || 0, z = raw.z || 0;
+    const mag = Math.sqrt(x*x + y*y + z*z);
 
-    // суммарное ускорение (магнитуда)
-    const magnitude = Math.sqrt(x*x + y*y + z*z);
+    // 1. Low-pass: следим за медленным трендом (в т.ч. гравитация)
+    lpAcc = LP_K * lpAcc + (1 - LP_K) * mag;
 
-    // low-pass сглаживание — убирает высокочастотный шум
-    smoothAcc = SMOOTH_K * smoothAcc + (1 - SMOOTH_K) * magnitude;
+    // 2. High-pass: убираем гравитацию/DC-составляющую → остаётся динамика движения
+    //    hpAcc = HP_K * (hpAcc + mag - prevLp) — стандартная формула
+    hpAcc = HP_K * (hpAcc + mag - lpAcc);
+    prevHp = hpAcc;
 
-    // детектор пика: ускорение выше порога → поднялись на пик
-    const aboveThreshold = (magnitude - smoothAcc) > THRESHOLD;
+    const now = Date.now();
+    const timeSinceLast = now - lastStepTime;
 
-    if (aboveThreshold && !lastPeak) {
-      // передний фронт пика
-      const now = Date.now();
-      if (now - lastStepTime > MIN_STEP_MS) {
-        sessionSteps++;
-        lastStepTime = now;
-        updateUI();
-      }
+    // 3. Слишком давно не было шага — сбрасываем ритм (остановился)
+    if (timeSinceLast > STEP_MAX_MS * 2) {
+      stepIntervals = [];
+      pendingStep   = null;
+      inPeak        = false;
+      peakVal       = 0;
     }
-    lastPeak = aboveThreshold;
+
+    // 4. Детектор пика на HP-сигнале
+    if (hpAcc > adaptThresh) {
+      // Мы на пике — обновляем максимум
+      if (!inPeak) {
+        inPeak  = true;
+        peakVal = hpAcc;
+      } else if (hpAcc > peakVal) {
+        peakVal = hpAcc;
+      }
+    } else if (inPeak) {
+      // Спуск с пика — фиксируем кандидата на шаг
+      inPeak = false;
+
+      if (timeSinceLast >= STEP_MIN_MS && timeSinceLast <= STEP_MAX_MS) {
+        // Интервал в пределах человеческого шага → подтверждаем
+        commitStep(now);
+      } else if (timeSinceLast < STEP_MIN_MS) {
+        // Слишком быстро — игнорируем (тряска, удар)
+        // адаптируем порог вверх чуть быстрее
+        adaptThresh = Math.min(THRESHOLD_MAX, adaptThresh + ADAPT_SPEED * 3);
+      }
+
+      // 5. Адаптивный порог: подтягиваем к 60% от последнего пика
+      const target = peakVal * 0.6;
+      adaptThresh = Math.min(THRESHOLD_MAX,
+                    Math.max(THRESHOLD_MIN,
+                    adaptThresh + ADAPT_SPEED * (target - adaptThresh) * 20));
+      peakVal = 0;
+    }
   }
 
   // --- публичный запуск ---
@@ -2958,9 +3433,17 @@ const Pedometer = (() => {
       return;
     }
 
-    active      = true;
-    baseSteps   = state.today.steps;
-    sessionSteps = 0;
+    active        = true;
+    baseSteps     = state.today.steps;
+    sessionSteps  = 0;
+    lpAcc         = 0;
+    hpAcc         = 0;
+    adaptThresh   = 1.2;
+    peakVal       = 0;
+    inPeak        = false;
+    stepIntervals = [];
+    pendingStep   = null;
+    lastStepTime  = 0;
 
     window.addEventListener('devicemotion', onMotion, { passive: true });
     setPedoStatus('Активен', '#22C55E');
